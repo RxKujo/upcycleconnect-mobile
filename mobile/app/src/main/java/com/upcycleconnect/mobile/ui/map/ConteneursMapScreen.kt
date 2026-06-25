@@ -1,6 +1,5 @@
 package com.upcycleconnect.mobile.ui.map
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,9 +13,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Place
-import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -35,6 +34,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.upcycleconnect.mobile.data.remote.dto.Conteneur
 import com.upcycleconnect.mobile.ui.common.ErrorState
 import com.upcycleconnect.mobile.ui.common.LoadingState
+import com.upcycleconnect.mobile.ui.theme.Coffee
+import com.upcycleconnect.mobile.ui.theme.Cream
+import com.upcycleconnect.mobile.ui.theme.Forest
+import com.upcycleconnect.mobile.ui.theme.NeoSurface
+import com.upcycleconnect.mobile.ui.theme.Wheat
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
@@ -69,12 +73,13 @@ fun ConteneursMapScreen(
                 selection?.let { SelectionCard(it) }
 
                 // --- Liste de secours / complément ---
-                Text(
-                    text = "Points de collecte (${conteneurs.size})",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                )
+                Surface(color = Forest, contentColor = Cream, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = "POINTS DE COLLECTE (${conteneurs.size})",
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                    )
+                }
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -152,14 +157,15 @@ private fun OsmMap(
 
 @Composable
 private fun SelectionCard(c: Conteneur) {
-    Card(
+    NeoSurface(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
+        background = Wheat,
     ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Place, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Default.Place, contentDescription = null, tint = Forest)
                 Spacer(Modifier.size(8.dp))
                 Text(
                     text = c.conteneurRef ?: "Conteneur",
@@ -179,17 +185,16 @@ private fun SelectionCard(c: Conteneur) {
 
 @Composable
 private fun ConteneurRow(c: Conteneur, onClick: () -> Unit) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+    NeoSurface(
+        modifier = Modifier.fillMaxWidth(),
+        shadow = 3.dp,
+        onClick = onClick,
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 Icons.Default.Place,
                 contentDescription = null,
-                tint = if (c.aDesCoordonnees) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.outline,
+                tint = if (c.aDesCoordonnees) Forest else MaterialTheme.colorScheme.outline,
             )
             Spacer(Modifier.size(10.dp))
             Column {

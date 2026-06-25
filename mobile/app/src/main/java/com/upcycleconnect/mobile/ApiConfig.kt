@@ -17,11 +17,18 @@ package com.upcycleconnect.mobile
  */
 object ApiConfig {
 
-    /** Racine de l'API Go. Le préfixe /api/v1/ est inclus dans les chemins de l'ApiService. */
-    const val BASE_URL: String = "http://10.0.2.2:8080/"
+    /**
+     * Racine de l'API. Le préfixe /api/v1/ est inclus dans les chemins de l'ApiService.
+     *
+     * ▶ PRODUCTION (en ligne) : tout est servi derrière un seul domaine HTTPS.
+     * ▶ LOCAL (Docker) : décommenter les lignes 10.0.2.2 ci-dessous (API sur 8888, images sur 8000).
+     */
+    const val BASE_URL: String = "https://upcycleconnect.store/"
+    // const val BASE_URL: String = "http://10.0.2.2:8888/"   // Docker local (émulateur)
 
-    /** Base des médias (photos), servis par le serveur web sur le port 8000. */
-    const val MEDIA_BASE_URL: String = "http://10.0.2.2:8000/uploads/"
+    /** Base des médias (photos). En prod, même domaine que l'API. */
+    const val MEDIA_BASE_URL: String = "https://upcycleconnect.store/uploads/"
+    // const val MEDIA_BASE_URL: String = "http://10.0.2.2:8000/uploads/"  // Docker local
 
     /**
      * Construit l'URL absolue d'une photo à partir d'un chemin relatif renvoyé par l'API

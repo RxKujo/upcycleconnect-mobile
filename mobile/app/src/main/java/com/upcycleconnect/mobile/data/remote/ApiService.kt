@@ -20,11 +20,11 @@ import retrofit2.http.Path
  */
 interface ApiService {
 
-    // ---- Auth (public) ----
-    @POST("api/v1/public/auth/register")
+    // ---- Auth (non protégé, mais hors préfixe /public sur cette API) ----
+    @POST("api/v1/auth/register")
     suspend fun register(@Body body: RegisterRequest): Response<RegisterResponse>
 
-    @POST("api/v1/public/auth/login")
+    @POST("api/v1/auth/login")
     suspend fun login(@Body body: LoginRequest): Response<LoginResponse>
 
     // ---- Utilisateur (protégé) ----

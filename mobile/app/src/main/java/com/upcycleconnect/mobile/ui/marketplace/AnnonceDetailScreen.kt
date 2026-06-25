@@ -13,13 +13,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Verified
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -27,13 +25,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -44,6 +42,11 @@ import com.upcycleconnect.mobile.ui.common.ErrorState
 import com.upcycleconnect.mobile.ui.common.LoadingState
 import com.upcycleconnect.mobile.ui.common.NetworkImage
 import com.upcycleconnect.mobile.ui.common.UiState
+import com.upcycleconnect.mobile.ui.theme.Coffee
+import com.upcycleconnect.mobile.ui.theme.Cream
+import com.upcycleconnect.mobile.ui.theme.Forest
+import com.upcycleconnect.mobile.ui.theme.NeoSurface
+import com.upcycleconnect.mobile.ui.theme.Wheat
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,6 +67,11 @@ fun AnnonceDetailScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
                     }
                 },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Forest,
+                    titleContentColor = Cream,
+                    navigationIconContentColor = Cream,
+                ),
             )
         },
     ) { padding ->
@@ -89,24 +97,25 @@ private fun DetailContent(annonce: Annonce) {
         if (photos.isNotEmpty()) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(photos) { url ->
-                    NetworkImage(
-                        path = url,
-                        contentDescription = annonce.titre,
-                        modifier = Modifier
-                            .size(260.dp, 180.dp)
-                            .clip(RoundedCornerShape(12.dp)),
-                    )
+                    NeoSurface(borderWidth = 3.dp, shadow = 4.dp) {
+                        NetworkImage(
+                            path = url,
+                            contentDescription = annonce.titre,
+                            modifier = Modifier.size(260.dp, 180.dp),
+                        )
+                    }
                 }
             }
         } else {
-            NetworkImage(
-                path = null,
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(180.dp)
-                    .clip(RoundedCornerShape(12.dp)),
-            )
+            NeoSurface(modifier = Modifier.fillMaxWidth()) {
+                NetworkImage(
+                    path = null,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(180.dp),
+                )
+            }
         }
 
         Spacer(Modifier.height(16.dp))
@@ -140,7 +149,7 @@ private fun DetailContent(annonce: Annonce) {
         // Vendeur
         annonce.vendeur?.let { v ->
             Spacer(Modifier.height(20.dp))
-            Card(Modifier.fillMaxWidth()) {
+            NeoSurface(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
@@ -176,7 +185,7 @@ private fun DetailContent(annonce: Annonce) {
         annonce.conteneur?.let { ConteneurCard(it) }
         if (annonce.conteneur == null && !annonce.adresseRemise.isNullOrBlank()) {
             Spacer(Modifier.height(16.dp))
-            Card(Modifier.fillMaxWidth()) {
+            NeoSurface(modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Place, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.size(8.dp))
@@ -198,9 +207,8 @@ private fun ObjetRow(objet: Objet) {
     ) {
         Box(
             modifier = Modifier
-                .size(8.dp)
-                .clip(RoundedCornerShape(50))
-                .background(MaterialTheme.colorScheme.primary),
+                .size(9.dp)
+                .background(Forest),
         )
         Spacer(Modifier.size(10.dp))
         Text(
@@ -218,7 +226,7 @@ private fun ObjetRow(objet: Objet) {
 @Composable
 private fun ConteneurCard(c: Conteneur) {
     Spacer(Modifier.height(16.dp))
-    Card(Modifier.fillMaxWidth()) {
+    NeoSurface(modifier = Modifier.fillMaxWidth(), background = Wheat) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Place, contentDescription = null, tint = MaterialTheme.colorScheme.primary)

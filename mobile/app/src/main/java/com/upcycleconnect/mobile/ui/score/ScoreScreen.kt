@@ -1,7 +1,7 @@
 package com.upcycleconnect.mobile.ui.score
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,10 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,8 +22,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -36,6 +33,13 @@ import com.upcycleconnect.mobile.ui.common.ErrorState
 import com.upcycleconnect.mobile.ui.common.LoadingState
 import com.upcycleconnect.mobile.ui.common.UiState
 import com.upcycleconnect.mobile.ui.common.parseHexColor
+import com.upcycleconnect.mobile.ui.theme.Cherry
+import com.upcycleconnect.mobile.ui.theme.Coffee
+import com.upcycleconnect.mobile.ui.theme.Cream
+import com.upcycleconnect.mobile.ui.theme.Forest
+import com.upcycleconnect.mobile.ui.theme.NeoBadge
+import com.upcycleconnect.mobile.ui.theme.NeoSurface
+import com.upcycleconnect.mobile.ui.theme.Wheat
 
 @Composable
 fun ScoreScreen(
@@ -66,9 +70,9 @@ private fun ScoreContent(d: ScoreDashboard) {
             .padding(16.dp),
     ) {
         // En-tête : score + niveau
-        Card(
+        NeoSurface(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = accent.copy(alpha = 0.15f)),
+            background = Wheat,
         ) {
             Column(
                 modifier = Modifier
@@ -76,37 +80,39 @@ private fun ScoreContent(d: ScoreDashboard) {
                     .padding(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Mon Upcycling Score", style = MaterialTheme.typography.labelLarge)
+                Text("MON UPCYCLING SCORE", style = MaterialTheme.typography.labelLarge, color = Coffee)
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = d.score.toString(),
                     style = MaterialTheme.typography.displayMedium,
                     fontWeight = FontWeight.Bold,
-                    color = accent,
+                    color = Forest,
                 )
                 d.niveauActuel?.nom?.let {
                     Spacer(Modifier.height(4.dp))
                     Text(it, style = MaterialTheme.typography.titleMedium, color = accent, fontWeight = FontWeight.SemiBold)
                 }
                 if (d.estCertifie) {
-                    Spacer(Modifier.height(6.dp))
-                    Text("Certifié ✅", style = MaterialTheme.typography.labelLarge)
+                    Spacer(Modifier.height(8.dp))
+                    NeoBadge(text = "CERTIFIÉ ✅", container = Forest, contentColor = Cream)
                 }
             }
         }
 
         // Progression vers le prochain palier
         Spacer(Modifier.height(16.dp))
-        Card(Modifier.fillMaxWidth()) {
+        NeoSurface(modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp)) {
                 val pct = d.progressionPct.coerceIn(0, 100)
                 LinearProgressIndicator(
                     progress = { pct / 100f },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(10.dp)
-                        .clip(RoundedCornerShape(6.dp)),
-                    color = accent,
+                        .height(14.dp)
+                        .border(2.dp, Coffee, RectangleShape),
+                    color = Forest,
+                    trackColor = Cream,
+                    strokeCap = androidx.compose.ui.graphics.StrokeCap.Square,
                 )
                 Spacer(Modifier.height(8.dp))
                 if (d.prochainPalier != null) {
@@ -151,14 +157,14 @@ private fun ScoreContent(d: ScoreDashboard) {
 
 @Composable
 private fun StatCard(modifier: Modifier = Modifier, value: String, label: String) {
-    Card(modifier = modifier) {
+    NeoSurface(modifier = modifier) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = Forest)
             Spacer(Modifier.height(4.dp))
             Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -167,24 +173,22 @@ private fun StatCard(modifier: Modifier = Modifier, value: String, label: String
 
 @Composable
 private fun PalierRow(palier: Palier, estCourant: Boolean) {
-    val pastille = parseHexColor(palier.couleur, MaterialTheme.colorScheme.primary)
-    val bg by animateColorAsState(
-        targetValue = if (estCourant) pastille.copy(alpha = 0.15f) else Color.Transparent,
-        label = "palierBg",
-    )
+    val pastille = parseHexColor(palier.couleur, Forest)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(bg)
-            .padding(vertical = 10.dp, horizontal = 8.dp),
+            .padding(bottom = 8.dp)
+            .background(if (estCourant) Wheat else Color.Transparent)
+            .then(if (estCourant) Modifier.border(2.dp, Coffee, RectangleShape) else Modifier)
+            .padding(vertical = 10.dp, horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // Pastille carrée bordée (style néo-brutaliste)
         Box(
             modifier = Modifier
-                .size(16.dp)
-                .clip(RoundedCornerShape(50))
-                .background(pastille),
+                .size(18.dp)
+                .background(pastille)
+                .border(2.dp, Coffee, RectangleShape),
         )
         Spacer(Modifier.size(12.dp))
         Column(Modifier.weight(1f)) {
@@ -200,7 +204,7 @@ private fun PalierRow(palier: Palier, estCourant: Boolean) {
             )
         }
         if (estCourant) {
-            Text("Actuel", style = MaterialTheme.typography.labelMedium, color = pastille, fontWeight = FontWeight.Bold)
+            NeoBadge(text = "ACTUEL", container = Forest, contentColor = Cream)
         }
     }
 }

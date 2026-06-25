@@ -7,10 +7,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Storefront
+import androidx.compose.foundation.border
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,7 +20,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import com.upcycleconnect.mobile.ui.theme.Coffee
+import com.upcycleconnect.mobile.ui.theme.Cream
+import com.upcycleconnect.mobile.ui.theme.Forest
 import com.upcycleconnect.mobile.data.remote.dto.UserProfile
 import com.upcycleconnect.mobile.ui.map.ConteneursMapScreen
 import com.upcycleconnect.mobile.ui.marketplace.AnnonceListScreen
@@ -51,13 +57,23 @@ fun HomeScreen(
             ProfileHeader(profile = profile, onLogout = onLogout)
         },
         bottomBar = {
-            NavigationBar {
+            NavigationBar(
+                containerColor = Cream,
+                modifier = Modifier.border(width = 3.dp, color = Coffee, shape = RectangleShape),
+            ) {
                 TABS.forEachIndexed { index, tab ->
                     NavigationBarItem(
                         selected = selectedTab == index,
                         onClick = { selectedTab = index },
                         icon = { Icon(tab.icon, contentDescription = tab.title) },
                         label = { Text(tab.title) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = Cream,
+                            selectedTextColor = Forest,
+                            indicatorColor = Forest,
+                            unselectedIconColor = Coffee,
+                            unselectedTextColor = Coffee,
+                        ),
                     )
                 }
             }

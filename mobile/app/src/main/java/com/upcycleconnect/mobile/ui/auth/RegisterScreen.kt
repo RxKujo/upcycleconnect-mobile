@@ -11,9 +11,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -22,11 +22,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.upcycleconnect.mobile.ui.theme.Cream
+import com.upcycleconnect.mobile.ui.theme.Forest
+import com.upcycleconnect.mobile.ui.theme.NeoButton
+import com.upcycleconnect.mobile.ui.theme.neoTextFieldColors
 
 @Composable
 fun RegisterScreen(
@@ -57,6 +62,8 @@ fun RegisterScreen(
             onValueChange = viewModel::onPrenom,
             label = { Text("Prénom *") },
             singleLine = true,
+            shape = RectangleShape,
+            colors = neoTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(10.dp))
@@ -65,6 +72,8 @@ fun RegisterScreen(
             onValueChange = viewModel::onNom,
             label = { Text("Nom *") },
             singleLine = true,
+            shape = RectangleShape,
+            colors = neoTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(10.dp))
@@ -74,6 +83,8 @@ fun RegisterScreen(
             label = { Text("E-mail *") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+            shape = RectangleShape,
+            colors = neoTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(10.dp))
@@ -84,6 +95,8 @@ fun RegisterScreen(
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Next),
+            shape = RectangleShape,
+            colors = neoTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(10.dp))
@@ -92,6 +105,8 @@ fun RegisterScreen(
             onValueChange = viewModel::onVille,
             label = { Text("Ville") },
             singleLine = true,
+            shape = RectangleShape,
+            colors = neoTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(10.dp))
@@ -101,6 +116,8 @@ fun RegisterScreen(
             label = { Text("Téléphone") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Next),
+            shape = RectangleShape,
+            colors = neoTextFieldColors(),
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -112,11 +129,21 @@ fun RegisterScreen(
                 selected = !viewModel.estProfessionnel,
                 onClick = { viewModel.onRole(false) },
                 label = { Text("Particulier") },
+                shape = RectangleShape,
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = Forest,
+                    selectedLabelColor = Cream,
+                ),
             )
             FilterChip(
                 selected = viewModel.estProfessionnel,
                 onClick = { viewModel.onRole(true) },
                 label = { Text("Professionnel") },
+                shape = RectangleShape,
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = Forest,
+                    selectedLabelColor = Cream,
+                ),
             )
         }
 
@@ -141,7 +168,8 @@ fun RegisterScreen(
         }
 
         Spacer(Modifier.height(20.dp))
-        Button(
+        NeoButton(
+            text = "S'inscrire",
             onClick = viewModel::register,
             enabled = !viewModel.isLoading,
             modifier = Modifier.fillMaxWidth(),
@@ -149,11 +177,11 @@ fun RegisterScreen(
             if (viewModel.isLoading) {
                 CircularProgressIndicator(
                     modifier = Modifier.height(20.dp),
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = Cream,
                     strokeWidth = 2.dp,
                 )
             } else {
-                Text("S'inscrire")
+                Text("S'INSCRIRE", color = Cream, style = MaterialTheme.typography.labelLarge)
             }
         }
         Spacer(Modifier.height(4.dp))
