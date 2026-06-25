@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Autorise le trafic HTTP en clair UNIQUEMENT vers les hôtes de développement local.
+    - 10.0.2.2  : alias de "localhost" de la machine hôte vu depuis l'émulateur Android.
+    - localhost : pour les tests sur la machine elle-même.
+    Pour un APPAREIL PHYSIQUE, ajoute ici l'IP locale de ta machine (ex. 192.168.1.42).
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <!-- <domain includeSubdomains="true">192.168.1.42</domain> -->
+    </domain-config>
+    <!-- osmdroid télécharge les tuiles depuis tile.openstreetmap.org en HTTPS : OK par défaut -->
+</network-security-config>

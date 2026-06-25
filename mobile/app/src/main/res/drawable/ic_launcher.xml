@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Feuille stylisée (upcycling / éco) -->
+    <path
+        android:fillColor="#A5D6A7"
+        android:pathData="M54,28C40,32 32,44 32,58c0,12 8,20 22,22c14,-2 22,-10 22,-22C76,44 68,32 54,28zM54,40c8,3 12,10 12,18c0,7 -4,12 -12,14c-8,-2 -12,-7 -12,-14C42,50 46,43 54,40z" />
+</vector>
